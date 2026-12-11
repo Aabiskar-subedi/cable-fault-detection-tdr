@@ -75,14 +75,14 @@ The 39.6 m result is calculated from the approximate oscilloscope timing observa
 A travelling wave is partially reflected when it encounters a load that differs from the cable's characteristic impedance. The voltage reflection coefficient is:
 
 \[
-\Gamma = \frac{Z_L-Z_0}{Z_L+Z_0}
+\r = \frac{Z_L-Z_0}{Z_L+Z_0}
 \]
 
 where:
 
 - \(Z_L\) is the load or termination impedance.
 - \(Z_0\) is the characteristic impedance of the cable.
-- \(\Gamma\) is the voltage reflection coefficient.
+- \(\r\) is the voltage reflection coefficient.
 
 The ideal reflection behaviour for the three test conditions is:
 
@@ -124,18 +124,6 @@ d=\frac{1.98\times10^8\times400\times10^{-9}}{2}=39.6\,m
 
 Compared with the 40.0 m physical cable length, the calculated distance differs by 0.4 m, or approximately 1.0%.
 
-## System architecture
-
-```mermaid
-flowchart LR
-    P[Regulated low-voltage supply] --> G[74HC14 RC oscillator]
-    G --> B[Buffered output stage]
-    B --> L[BNC launch interface]
-    L <--> C[50 Ω coaxial cable under test]
-    C <--> T[Open / short / matched 50 Ω termination]
-    L --> O[Digital oscilloscope]
-    O --> A[Waveform and time-delay analysis]
-```
 
 ### Operating sequence
 
