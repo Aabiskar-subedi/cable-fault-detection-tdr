@@ -72,17 +72,19 @@ The 39.6 m result is calculated from the approximate oscilloscope timing observa
 
 ### 1. Reflection principle
 
-A travelling wave is partially reflected when it encounters a load that differs from the cable's characteristic impedance. The voltage reflection coefficient is:
+When a travelling signal reaches a load that does not match the cable's characteristic impedance, part of the signal is reflected. The reflection coefficient describes the size and polarity of that reflection.
 
-\[
-\r = \frac{Z_L-Z_0}{Z_L+Z_0}
-\]
+**Voltage reflection coefficient**
+
+```text
+Γ = (Zₗ - Z₀) / (Zₗ + Z₀)
+```
 
 where:
 
-- \(Z_L\) is the load or termination impedance.
-- \(Z_0\) is the characteristic impedance of the cable.
-- \(\r\) is the voltage reflection coefficient.
+- `Zₗ` is the load or termination impedance.
+- `Z₀` is the characteristic impedance of the cable.
+- `Γ` is the voltage reflection coefficient.
 
 The ideal reflection behaviour for the three test conditions is:
 
@@ -94,36 +96,81 @@ The ideal reflection behaviour for the three test conditions is:
 
 ### 2. Distance calculation
 
-The signal travels to the discontinuity and then returns to the measurement point. Therefore, the measured time interval is a **round-trip delay**.
+The signal travels from the measurement point to the discontinuity and then returns. The oscilloscope therefore measures the **round-trip delay**. To calculate the one-way distance, the total travel time must be divided by two.
 
-The propagation velocity in the cable is estimated from its velocity factor:
+**Cable propagation velocity**
 
-\[
-v_p = VF \times c
-\]
+```text
+vₚ = VF × c
+```
 
-The one-way distance is:
+**One-way distance to the reflection point**
 
-\[
-d = \frac{v_p\times\Delta t}{2}
-\]
+```text
+d = (vₚ × Δt) / 2
+```
 
-where \(VF\) is the cable velocity factor, \(c\) is the speed of light in free space, and \(\Delta t\) is the measured round-trip delay. The division by two accounts for the signal's outward and return journeys.
+where:
+
+- `VF` is the cable velocity factor.
+- `c` is the speed of light in free space (approximately 3.0 × 10⁸ m/s).
+- `Δt` is the measured round-trip delay.
+- `vₚ` is the signal propagation velocity in the cable.
+
+The division by two accounts for the signal's outward and return journeys.
 
 ### 3. Project calculation
 
-Using \(VF=0.66\), \(c\approx3.0\times10^8\,m/s\), and an approximate round-trip delay of \(400\,ns\):
+Project values:
 
-\[
-v_p=0.66\times3.0\times10^8=1.98\times10^8\,m/s
-\]
+- Velocity factor: `VF = 0.66`
+- Speed of light: `c ≈ 3.0 × 10⁸ m/s`
+- Measured round-trip delay: `Δt ≈ 400 ns`
 
-\[
-d=\frac{1.98\times10^8\times400\times10^{-9}}{2}=39.6\,m
-\]
+**Step 1 — Calculate the propagation velocity**
 
-Compared with the 40.0 m physical cable length, the calculated distance differs by 0.4 m, or approximately 1.0%.
+```text
+vₚ = VF × c
+   = 0.66 × 3.0 × 10⁸
+   = 1.98 × 10⁸ m/s
+```
 
+**Step 2 — Calculate the one-way distance**
+
+```text
+d = (vₚ × Δt) / 2
+  = (1.98 × 10⁸ × 400 × 10⁻⁹) / 2
+  = 39.6 m
+```
+
+The calculated distance is **39.6 m**. Compared with the 40.0 m physical cable length, the difference is 0.4 m, or approximately 1.0%.
+
+## System architecture
+
+The completed prototype has **three distinct paths**: the low-voltage power path, the signal/reflection path, and the oscilloscope measurement path. The oscilloscope observes the waveform at the launch/measurement end; it is **not connected in series** between the pulse generator and the cable. The incident and reflected transitions travel along the same coaxial cable in opposite directions.
+
+```mermaid
+flowchart LR
+    PSU["Regulated low-voltage DC supply"] -->|Powers circuit| GEN["74HC14 RC oscillator (6.8 kΩ, 47 nF)"]
+    GEN --> BUF["Buffered output stage (220 Ω series resistors)"]
+    BUF --> NODE["BNC launch / measurement point"]
+    NODE -->|Incident transition| CABLE["50 Ω coaxial cable under test (40 m)"]
+    CABLE --> TERM["Far-end condition: open / short / matched 50 Ω"]
+    TERM -->|Reflected transition| CABLE
+    CABLE -->|Returns through same cable| NODE
+    NODE -.->|Parallel waveform observation| SCOPE["Digital oscilloscope"]
+    SCOPE --> READ["Operator reads reflection polarity and Δt"]
+    READ --> RESULT["Manual interpretation and distance calculation"]
+```
+
+**How to read the diagram:**
+
+- **Power path:** the regulated DC supply powers the 74HC14 circuit.
+- **Incident signal path:** the 74HC14 RC oscillator generates transitions; the buffered output drives the BNC launch point and the 50 Ω cable.
+- **Reflection path:** the selected far-end condition (open, short, or matched 50 Ω) determines the reflected response. The reflection returns through the same coaxial cable to the launch/measurement point.
+- **Measurement path:** the digital oscilloscope is connected at the measurement end to observe the incident and returning transitions. The operator interprets the polarity and measures Δt; the distance is calculated from the measured round-trip delay and cable velocity factor.
+
+The system does not contain an embedded receiver, automatic fault-classification firmware, or an OLED readout. Waveform interpretation and distance calculation are performed using the oscilloscope and the operator's analysis.
 
 ### Operating sequence
 
@@ -164,9 +211,9 @@ Compared with the 40.0 m physical cable length, the calculated distance differs 
 
 | Test condition | Observed response | Interpretation |
 |---|---|---|
-| Open circuit | Positive-going reflected transition | Consistent with a high-impedance termination (\(\Gamma\) approaches +1) |
-| Short circuit | Inverted reflected response | Consistent with a low-impedance termination (\(\Gamma\) approaches −1) |
-| Matched 50 Ω load | Minimal reflected response reported during the test | Consistent with impedance matching (\(\Gamma\) approaches 0) |
+| Open circuit | Positive-going reflected transition | Consistent with a high-impedance termination (`Γ` approaches +1) |
+| Short circuit | Inverted reflected response | Consistent with a low-impedance termination (`Γ` approaches −1) |
+| Matched 50 Ω load | Minimal reflected response reported during the test | Consistent with impedance matching (`Γ` approaches 0) |
 
 The recorded oscilloscope evidence includes the periodic drive waveform and the open- and short-circuit responses. The distance calculation for the 40 m cable produced an estimate of 39.6 m using the approximate 400 ns round-trip interval and a nominal velocity factor of 0.66.
 
