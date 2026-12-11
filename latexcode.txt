@@ -1,536 +1,1005 @@
-\documentclass[12pt,a4paper]{report}
 
-% ================== PAGE SETUP ==================
-\usepackage[a4paper,left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
-\usepackage{setspace}
-\onehalfspacing
-
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{3em} % helps avoid overfull hbox warnings
-
-% ================== PACKAGES ==================
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  \setmainfont{DejaVu Serif}
+  \setsansfont{DejaVu Sans}
+  \setmonofont{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
-\usepackage{float}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{array}
-\usepackage{longtable}
-\usepackage{amsmath}
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{tocloft}
-\renewcommand{\cftchapleader}{\cftdotfill{\cftchapdotsep}}
-\renewcommand{\cftchapdotsep}{\cftdotsep}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\sloppy % allow long technical URLs to wrap cleanly
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
 
-% Allow image filenames with spaces/dots safely
-\usepackage{grffile}
+\author{}
+\date{}
 
-% Make links (keep this near the end, but before \begin{document} is fine)
-\usepackage[hidelinks]{hyperref}
-
-% Optional: set where images are searched (put your images in same folder)
-\graphicspath{{./}}
-
-% ================== CHAPTER/SECTION FORMAT ==================
-\titleformat{\chapter}{\bfseries\Large}{CHAPTER \thechapter:}{1em}{}
-\titleformat{\section}{\bfseries}{\thesection}{1em}{}
-\titlespacing*{\chapter}{0pt}{-20pt}{18pt}
-
-
-% ================== DOCUMENT ==================
 \begin{document}
 
-% ================== TITLE PAGE ==================
-\begin{titlepage}
-\begin{center}
+\textbf{TECHNICAL PROJECT REPORT}
 
-\textbf{KANTIPUR ENGINEERING COLLEGE}\\
-(Affiliated to Tribhuvan University)\\
-Dhapakhel, Lalitpur\\[1.5cm]
+\textbf{CABLE FAULT LOCATION\\
+USING TIME DOMAIN\\
+REFLECTOMETRY}
 
+Design, construction and experimental evaluation of a 50 Ω coaxial-cable
+TDR system
 
-\vspace*{1.0cm} % 
+\textbf{PREPARED BY}
 
-\begin{center}
-    \includegraphics[width=35mm]{logo.png}
-\end{center}
+\textbf{Aabiskar Subedi}
 
-\vspace{1.0cm} % space after logo (adjust 0.5cm–1.5cm)
-% ---------------------------------
+Electronics and Communication Engineering
 
-\textbf{[Subject Code: EX 654]}\\[1cm]
+\textbf{DECEMBER 2026}
 
-\textbf{A MINOR PROJECT PROGRESS REPORT ON}\\[0.5cm]
-\textbf{``CABLE FAULT DETECTION SYSTEM USING TIME DOMAIN REFLECTOMETRY''}\\[2cm]
+\section{Abstract}\label{abstract}
 
-\textbf{Submitted by:}\\[0.5cm]
-\begin{tabular}{p{5.8cm} r}
-Aabiskar Subedi          & [001/BEI/079] \\
-Chofung Jabegu Limbu    & [007/BEI/079] \\
-Prasun Khatiwada        & [014/BEI/079] \\
-\end{tabular}\\[2cm]
+This project presents the design, construction and experimental
+evaluation of a low-cost cable fault detection system based on Time
+Domain Reflectometry (TDR). A 74HC14 Schmitt-trigger inverter is
+configured as an RC oscillator to generate a repetitive, fast-transition
+test waveform. The output is buffered and coupled to a nominal 50 Ω
+coaxial cable through a BNC interface. When the travelling signal
+reaches a cable-end condition or an impedance discontinuity, a portion
+of the signal is reflected toward the measurement point. The reflected
+waveform is observed on a digital oscilloscope and interpreted from its
+polarity and round-trip delay.
 
-\textbf{Submitted to:}\\
-Department of Computer and Electronics Engineering\\[1cm]
+The system was evaluated using open-circuit, short-circuit and matched
+50 Ω termination conditions. The observed response was consistent with
+TDR theory: an open circuit produced a positive reflection, a short
+circuit produced an inverted reflection, and a matched termination
+produced minimal reflection. The physical test cable length was 40 m. An
+approximate round-trip delay of 400 ns, together with a velocity factor
+of 0.66, gives a calculated one-way distance of approximately 39.6 m.
+The difference from the physical length is 0.4 m, or about 1\%, showing
+close agreement between the oscilloscope timing estimate and the known
+cable length.
 
-February, 2026
+The completed prototype demonstrates how a simple Schmitt-trigger pulse
+source and oscilloscope can be used to identify cable-end conditions and
+estimate the distance to a reflection point using the time-domain
+behaviour of a transmission line.
 
-\end{center}
-\end{titlepage}
+\subsection{Project at a Glance}\label{project-at-a-glance}
 
-% ================== ABSTRACT ==================
-\clearpage
-\pagenumbering{roman}
-\setcounter{page}{1}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Parameter}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Project detail}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Project title & Cable Fault Location Using Time Domain Reflectometry \\
+Signal-generation IC & 74HC14 Schmitt-trigger inverter \\
+RC timing network & 6.8 kΩ resistor and 47 nF capacitor \\
+Output stage & Buffered gate outputs with 220 Ω series resistors \\
+Cable interface & BNC connectors \\
+Test cable & 50 Ω coaxial cable \\
+Physical test length & 40 m \\
+Measurement instrument & Digital oscilloscope \\
+Approximate round-trip delay & 400 ns \\
+Calculated one-way distance & 39.6 m using VF = 0.66 \\
+\end{longtable}
 
-\chapter*{ABSTRACT}
-\addcontentsline{toc}{chapter}{Abstract}
+\section{Report Contents}\label{report-contents}
 
-Underground cable fault detection is a critical task in power and communication
-systems due to the difficulty of accessing buried cables. Traditional fault
-detection methods are time-consuming, costly, and often require extensive
-manual inspection. This project presents a low-cost cable fault detection system
-based on the principle of Time Domain Reflectometry (TDR).
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Section}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Coverage}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+01 & Introduction & Project background, problem statement, objectives
+and scope. \\
+02 & TDR Fundamentals & Transmission-line impedance, reflection
+coefficient, propagation velocity and distance calculation. \\
+03 & System Architecture & Original block diagram and operating sequence
+of the completed system. \\
+04 & Hardware Design and Construction & 74HC14 oscillator, output stage,
+BNC interface, coaxial cable and test instruments. \\
+05 & Experimental Methodology & Test setup, termination conditions and
+oscilloscope measurement procedure. \\
+06 & Results and Discussion & Waveform interpretation, 40 m cable
+measurement and comparison with the calculated distance. \\
+07 & Component List and Cost Estimate & Main components and estimated
+project expenditure. \\
+08 & Conclusion & Summary of the completed implementation and
+experimental outcome. \\
+& References & Technical references used in the report. \\
+A & Appendix A - Oscilloscope Captures & Photographic records of the
+observed waveforms. \\
+B & Appendix B - Calculation Sheet & Recorded project parameters and
+distance calculation. \\
+\end{longtable}
 
-In the proposed system, a short-duration electrical pulse generated using an
-NE555 timer is injected into the cable. Reflections caused by impedance
-discontinuities are analyzed to determine the location of faults. Signal
-conditioning is performed using a Schmitt trigger and an LM358 operational
-amplifier. A NodeMCU microcontroller processes the reflected signal and displays
-the fault distance on an OLED display. The system is suitable for cable lengths
-up to 100 meters and is ideal for academic and small-scale industrial
-applications.
+\subsection{Symbols and Abbreviations}\label{symbols-and-abbreviations}
 
-% ================== ACKNOWLEDGEMENT ==================
-\clearpage
-\chapter*{ACKNOWLEDGEMENT}
-\addcontentsline{toc}{chapter}{Acknowledgement}
+TDR = Time Domain Reflectometry; Z₀ = cable characteristic impedance; ZL
+= load impedance; Γ = voltage reflection coefficient; Δt = round-trip
+delay; vp = propagation velocity; VF = velocity factor; c = speed of
+light in free space.
 
-First and foremost, we would like to express our sincere gratitude to the
-Department of Computer and Electronics Engineering, Kantipur Engineering
-College, for providing us with the opportunity to carry out this minor project.
+\section{1. Introduction}\label{introduction}
 
-We are extremely thankful to our supervisor Er. Sujin Gwachha for his valuable
-guidance, encouragement, and continuous support throughout the project.
+\subsection{1.1 Background}\label{background}
 
-We also thank our classmates and faculty members for their constructive
-suggestions and cooperation during the project work.
+Cables are widely used in communication, instrumentation and electrical
+systems to transfer signals and power between devices. A cable may
+develop an open conductor, a short circuit, a damaged connector or a
+local change in impedance. When the cable path is long or difficult to
+access, locating the point of discontinuity by visual inspection can be
+time-consuming.
 
-% ================== CONTENTS ==================
-\clearpage
-\tableofcontents
+Time Domain Reflectometry is a measurement technique in which a fast
+electrical transition is launched into a transmission line. When the
+travelling wave encounters a change in impedance, part of the incident
+signal is reflected. The reflected waveform returns to the measurement
+point, where its polarity and time delay can be observed. The polarity
+provides information about the type of termination, while the round-trip
+delay can be converted into a distance when the cable propagation
+velocity is known {[}1{]}.
 
-\clearpage
-\listoffigures
-\addcontentsline{toc}{chapter}{List of Figures}
+Related research has extended reflectometry beyond direct time-of-flight
+measurements. Shin et al. demonstrated time-frequency reflectometry for
+detecting and locating faults in coaxial cable {[}1{]}. Shi and Kanoun
+proposed a TDR-based wire-fault location method using transfer-function
+analysis and adaptive filtering {[}2{]}. Scarpetta et al. applied TDR
+signal analysis with convolutional neural networks to detect and
+characterize multiple cable discontinuities {[}3{]}. These studies
+provide research context for cable-fault localization; the present
+project uses a simpler pulse-based arrangement and direct oscilloscope
+interpretation.
 
-\clearpage
-\listoftables
-\addcontentsline{toc}{chapter}{List of Tables}
+\subsection{1.2 Problem Statement}\label{problem-statement}
 
-% ================== ABBREVIATION ==================
-\clearpage
-\chapter*{ABBREVIATION}
-\addcontentsline{toc}{chapter}{Abbreviation}
+The practical problem addressed by this project is the identification of
+common cable-end or cable-fault conditions and the estimation of their
+location without opening the cable along its route. A simple TDR
+arrangement was developed using readily available electronic components
+and a digital oscilloscope to observe the transmitted and reflected
+waveforms.
 
-\begin{tabular}{ll}
-TDR & Time Domain Reflectometry\\
-NodeMCU & Node Micro Controller Unit\\
-IoT & Internet of Things\\
-OLED & Organic Light Emitting Diode\\
-IDE & Integrated Development Environment\\
-GPIO & General Purpose Input Output\\
-BNC & Bayonet Neill--Concelman\\
-TEM & Transverse Electromagnetic\\
-\end{tabular}
+\subsection{1.3 Aim}\label{aim}
 
-% ================== CHAPTER 1 ==================
-\clearpage
-\pagenumbering{arabic}
-\chapter{INTRODUCTION}
+To design, construct and test a low-cost TDR-based cable fault detection
+system for identifying open-circuit, short-circuit and matched-load
+conditions and estimating the distance to the reflecting point.
 
-\section{Background}
-Cables are widely used in modern power distribution and communication networks due to their improved safety, reduced exposure to environmental conditions, and minimal impact on surrounding infrastructure. However, locating faults in cable systems remains a major challenge, as physical inspection along the entire length is often impractical. Faults such as insulation degradation, conductor damage, or moisture penetration can lead to service interruptions, safety concerns, and increased maintenance expenses.  
-Conventional fault detection techniques typically involve manual inspection, excavation, or the use of bulky and expensive testing equipment. These approaches are time-consuming, labor-intensive, and inefficient, particularly for long cable runs. To overcome these limitations, Time Domain Reflectometry (TDR) provides an effective solution. TDR operates by transmitting a short-duration electrical pulse through the cable and analyzing the reflected signals caused by impedance discontinuities. The location of the fault is determined by measuring the time delay between the transmitted and reflected pulses.  
-In the proposed system, a NE555 timer is used to generate a short-duration pulse suitable for TDR-based measurements. The reflected signal is conditioned and compared using an LM358 operational amplifier, enabling clear detection of fault-related reflections. This approach allows local monitoring of cable conditions, reduces the need for manual intervention, and significantly shortens the time required to identify and address faults.  
-The objective of this project is to develop a cost-effective and efficient cable fault detection system based on the TDR principle, designed to be simple, reliable, and practical for medium-range applications of up to 100 meters. The system ensures faster fault identification, reduced downtime, and improved reliability of cable networks.
+\subsection{1.4 Objectives}\label{objectives}
 
-\section{Problem Statement}
-Detecting faults in cables is challenging due to their hidden nature, making traditional inspection methods slow, costly, and inefficient. In Nepal, manual detection leads to delays, service disruption, and unnecessary digging. There is a need for a lowcost, accurate solution. This project aims to develop a TDR  based system for real-time cable fault detection to ensure faster maintenance and improved reliability
-
-\section{Objective}
-To design and implement a low-cost and reliable underground cable fault
-detection system using Time Domain Reflectometry.
-
-\section{Features}
-\begin{itemize}[leftmargin=1.5em]
-\item Detects and locates faults in underground cables using Time Domain    Reflectometry (TDR).
-.
-\item Real-time transmission of fault data
-\item Generates and sends pulse signals through the cable using a 555 timer circuit
-\item Displays fault distance and demonstrate with home instrument
+\begin{itemize}
+\item
+  Develop a repetitive fast-transition signal source using a 74HC14
+  Schmitt-trigger inverter and an RC timing network.
+\item
+  Couple the generated signal to a 50 Ω coaxial cable through a BNC
+  connection.
+\item
+  Observe the incident and reflected waveforms using a digital
+  oscilloscope.
+\item
+  Distinguish open-circuit, short-circuit and matched 50 Ω termination
+  responses from their reflection behaviour.
+\item
+  Estimate the distance to the cable-end reflection from the round-trip
+  delay.
+\item
+  Compare the calculated distance with the known physical cable length
+  of 40 m.
 \end{itemize}
 
-\section{Feasibility}
-The feasibility of the underground cable fault detection system was evaluated through technical and economic aspects as follows
+\subsection{1.5 Project Scope}\label{project-scope}
 
-\subsection{Technical Feasibility}
-The feasibility of the underground cable fault detection system was evaluated through technical and economic aspects as follows
-The system uses commonly available electronic components such as the 555 timer IC and LM358 operational amplifier. These components operate at low voltage levels, thereby minimizing electrical hazards during operation
-\subsection{Economic Feasibility}
-The project uses affordable and widely available modules, making it costeffective. The estimated total cost of the prototype, including sensors, microcontroller, and communication modules, is approximately Rs. 5000, which is within the typical budget.
+The completed work covers the 74HC14-based pulse-generation circuit,
+output buffering, BNC cable interface, 50 Ω coaxial test line,
+termination tests and oscilloscope-based waveform interpretation. The
+distance calculation is based on the measured round-trip interval and a
+nominal cable velocity factor of 0.66. The experimental cable length
+used for comparison was 40 m.
 
-% ================== CHAPTER 2 ==================
-\clearpage
-\chapter{LITERATURE REVIEW}
+\section{2. TDR Fundamentals}\label{tdr-fundamentals}
 
-\section{Related Works}
-Cable fault detection is crucial in maintaining reliable electrical distribution
-systems. Traditional fault detection techniques often require manual inspection,
-which is time-consuming and inefficient. To overcome these limitations, recent
-research has focused on advanced techniques such as Time Domain Reflectometry
-(TDR) and signal-based analysis methods to improve detection accuracy and
-automation.
+\subsection{2.1 Transmission-Line Characteristic
+Impedance}\label{transmission-line-characteristic-impedance}
 
-Gustavsen \textit{et al.} (2010) explored high-frequency modeling of power cables
-and established the effectiveness of TDR for locating faults. Their work
-demonstrated how impedance mismatches within cables generate signal reflections,
-allowing accurate fault detection through waveform analysis.
+A coaxial cable behaves as a transmission line with a characteristic
+impedance, represented by Z₀. This value describes the
+voltage-to-current ratio of a travelling wave on the line. The test
+cable used in this project has a nominal characteristic impedance of 50
+Ω. When the cable is terminated by a load equal to its characteristic
+impedance, the incident wave is ideally absorbed and the reflection is
+minimized. A load that differs from Z₀ creates an impedance
+discontinuity and produces a reflected wave {[}1{]}, {[}2{]}.
 
-Simoes \textit{et al.} (2004) emphasized the importance of intelligent monitoring
-techniques in power electronics and distribution systems. Their study highlighted
-real-time signal processing, embedded control, and automation as essential
-elements for modern diagnostic systems.
+\subsection{2.2 Reflection Coefficient}\label{reflection-coefficient}
 
-Patel and Shah (2021) proposed a pulse-reflection-based fault detection model
-using embedded processing techniques. Their system analyzes reflected signals
-and displays fault locations locally using measurement instruments. The low-cost
-design shows strong potential for scalable implementation.
+The voltage reflection coefficient relates the reflected voltage to the
+incident voltage and is determined by the load impedance and cable
+characteristic impedance:
 
-Sharma \textit{et al.} (2022) developed an advanced cable fault detection system
-integrating TDR with signal classification techniques. Their approach improves
-fault detection accuracy, reduces response time, and supports automated
-diagnostic infrastructure.
+\textbf{Γ = (ZL − Z₀) / (ZL + Z₀)}
 
-Overall, the integration of TDR and embedded signal processing enables accurate
-fault diagnostics, early fault identification, and reduced system downtime.
+For a short-circuit termination, the load impedance is zero (ZL = 0 Ω).
+Substituting this condition into the reflection-coefficient equation
+gives Γ = (0 − Z₀) / (0 + Z₀) = −1. The ideal reflected voltage
+therefore has the same magnitude as the incident voltage but opposite
+polarity, producing an inverted reflected step. The measured
+short-circuit waveform is included in Appendix A.3.
 
-\section{Related Theory}
+The sign of Γ indicates the polarity of the reflected voltage. Its ideal
+values for the three termination conditions used in this project are
+summarized below.
 
-Underground cable fault detection using Time Domain Reflectometry (TDR) is
-fundamentally based on the principle of electromagnetic (EM) pulse propagation
-through transmission lines and the analysis of reflected signals caused by
-impedance variations. The key theoretical elements underlying this process
-include electromagnetic wave behavior, impedance discontinuities, and reflection
-patterns.
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Termination}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Load impedance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ideal Γ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Reflected response}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Open circuit & ZL → ∞ & +1 & Positive reflection; same polarity as the
+incident step. \\
+Matched load & ZL = Z₀ = 50 Ω & 0 & No ideal reflection; residual
+reflection is minimized. \\
+Short circuit & ZL = 0 Ω & −1 & Negative reflection; opposite polarity
+to the incident step. \\
+\end{longtable}
 
-\subsection{Electromagnetic Pulse Propagation}
-When a high-frequency voltage pulse is injected into a cable, it propagates as a
-transverse electromagnetic (TEM) wave along the conductor. The propagation
-velocity of this wave depends on the dielectric properties of the cable
-insulation. Any damage, moisture intrusion, or insulation degradation alters
-these properties, affecting signal propagation. As a result, a portion of the
-signal is reflected at the fault location, indicating both the presence and
-nature of the fault.
+\subsection{2.3 Propagation Velocity and Velocity
+Factor}\label{propagation-velocity-and-velocity-factor}
 
-\subsection{Impedance Sensing and Fault Location}
-The location of a fault is determined by measuring the time interval between the
-transmitted pulse and the reflected signal. This round-trip travel time, combined
-with the known propagation velocity of the cable, enables accurate calculation of
-the distance to the fault. Precise timing measurements and accurate knowledge of
-cable material characteristics are essential for reliable fault localization.
+The velocity factor is the ratio of the signal propagation velocity in a
+cable to the speed of light in free space. It depends on the dielectric
+material used inside the cable. For the calculation in this report, a
+nominal velocity factor of 0.66 is used, consistent with the RG-58 C/U
+cable datasheet {[}5{]}.
 
-Shankar Ramharack and Sanjay Bahadoorsingh (2023) reviewed underground cable fault
-detection techniques using TDR and frequency-domain methods. Their study
-demonstrated the application of step-pulse TDR combined with wavelet transforms
-and matched filters for accurate fault localization without requiring detailed
-cable parameters, making the approach suitable for complex or undocumented cablenetworks.
+\textbf{vp = VF × c}
 
-Dr. Klaus Giese (2016) discussed the degradation of electromagnetic pulses in
-underground cables due to resistive and dielectric losses. As the pulse
-propagates, its amplitude decreases due to attenuation and its waveform spreads
-due to dispersion, which complicates the interpretation of reflected signals
-during fault analysis.
+Using VF = 0.66 and c ≈ 3.0 × 10⁸ m/s:
 
-Dr. Barry M. Novac (2011) emphasized that the characteristic impedance of a
-transmission line is a critical parameter in TDR-based systems. Uniform impedance ensures stable wave propagation, while faults or material inconsistencies cause impedance mismatches that generate reflected signals. 
+\textbf{vp = 0.66 × 3.0 × 10⁸ ≈ 1.98 × 10⁸ m/s}
 
-% ================== CHAPTER 3 ==================
-\clearpage
-\chapter{SYSTEM REQUIREMENTS}
+\subsection{2.4 Round-Trip Delay and
+Distance}\label{round-trip-delay-and-distance}
 
-\section{Hardware Requirements}
+In TDR, the signal travels from the launch point to the discontinuity
+and the reflection travels back to the measurement point. The measured
+interval Δt is therefore a round-trip time. The one-way distance to the
+reflecting point is calculated by dividing the total travelled distance
+by two {[}1{]}.
 
-\subsection{NodeMCU (ESP8266)}
-NodeMCU is a Wi-Fi enabled microcontroller suitable for fault detection systems.
-It processes conditioned reflection signals, calculates fault distance, displays
-results on an OLED screen, and transmits real-time data to a cloud dashboard
-using MQTT or HTTP protocols. Its compact size and built-in connectivity enable
-efficient remote diagnostics and reduced maintenance time.
+\textbf{d = (vp × Δt) / 2}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.45\textwidth]{nodemcu.png}
-\caption{NodeMCU (ESP8266)}
-\label{fig:nodemcu}
-\end{figure}
+This factor of two is essential. Using the round-trip interval as though
+it were a one-way travel time would double the calculated distance.
 
-\subsection{NE555 Timer IC}
-The NE555 timer is used to generate sharp and controlled test pulses essential
-for TDR-based fault detection. Configured in monostable mode, it injects voltage
-pulses into the cable. Reflected pulses from impedance discontinuities enable
-fault distance calculation. Its simplicity and low cost make it ideal for pulse
-generation applications.
+\section{3. System Architecture}\label{system-architecture}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{NE555.png}
-\caption{NE555 Timer IC}
-\label{fig:ne555}
-\end{figure}
+The completed system follows a direct signal-generation and
+waveform-observation arrangement. A regulated low-voltage supply powers
+the 74HC14 circuit. The RC oscillator generates repetitive transitions;
+buffered outputs provide the test signal through the BNC launch
+interface. The signal propagates along the 50 Ω coaxial cable and is
+reflected by the cable-end termination or an impedance discontinuity.
+The digital oscilloscope shows the incident and returning transitions
+for interpretation.
 
-\subsection{LM358 Operational Amplifier}
-The LM358 is a dual operational amplifier used to amplify weak reflected signals
-from cable faults. It conditions low-amplitude analog signals to levels suitable
-for microcontroller processing. Its low power consumption and single-supply
-operation make it ideal for portable field systems.
+\includegraphics[width=6.55in,height=3.45694in]{media/media/image1.png}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{lm358.png}
-\caption{LM358 Operational Amplifier}
-\label{fig:lm358}
-\end{figure}
+\emph{Figure 3.1. Original block diagram of the completed
+oscilloscope-based TDR system.}
 
-\subsection{1N4148 Switching Diode}
-The 1N4148 is a fast-switching diode used for circuit protection and signal
-shaping. It protects sensitive components from voltage spikes during pulse
-injection and reflection. Its nanosecond recovery time preserves signal timing
-integrity.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{switching_diode.png}
-\caption{1N4148 Switching Diode}
-\label{fig:diode}
-\end{figure}
-
-\subsection{I\textsuperscript{2}C OLED Display}
-The I\textsuperscript{2}C OLED display is used to display fault distance and type.
-It requires only two data lines (SDA and SCL), conserving GPIO pins. The display
-is compact, reliable, and suitable for real-time monitoring applications.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{I2C OLED Display.png}
-\caption{I\textsuperscript{2}C OLED Display}
-\label{fig:oled}
-\end{figure}
-
-\subsection{BNC Connector}
-A BNC connector provides a secure and stable connection for coaxial cables used
-in high-frequency signal transmission. In TDR systems, it ensures minimal signal
-loss and reliable pulse injection.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{bnc.png}
-\caption{BNC Connector}
-\label{fig:bnc}
-\end{figure}
-
-\subsection{Schmitt Trigger}
-The Schmitt trigger improves reflected signal detection by converting noisy and
-slowly varying pulses into clean digital transitions. It introduces hysteresis,
-preventing false triggering and ensuring accurate timing measurement.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{Schmitt trigger.png}
-\caption{Schmitt Trigger}
-\label{fig:schmitt}
-\end{figure}
-
-\subsection{Power Supply Adapter}
-A regulated 5V, 3A power supply provides stable power to all system components.
-It protects the circuit from voltage fluctuations and ensures reliable operation.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{power_supply.png}
-\caption{Power Supply Adapter}
-\label{fig:power}
-\end{figure}
-
-\subsection{Coaxial Cable}
-A 75 ohm coaxial cable is used to transmit high-frequency signals between the circuit and the measurement device. 
-It consists of a central conductor, dielectric insulation, metallic shielding, and an outer protective jacket. 
-The shielding minimizes external noise and signal loss, making it suitable for accurate signal transmission in TDR and oscilloscope observations.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.4\textwidth]{coax.png}
-\caption{75 ohm Coaxial Cable}
-\label{fig:cable}
-\end{figure}
-
-\clearpage
-
-\section{Software Requirements}
-
-\subsection{Arduino IDE}
-The Arduino Integrated Development Environment (IDE) is a cross-platform software used to write, compile, and upload programs to microcontrollers such as the NodeMCU. It provides a simple interface with features like syntax highlighting, auto-completion, and serial monitoring that support efficient embedded system development. In this project, the IDE is used to program the NodeMCU for processing reflected signals from the TDR system, calculating cable fault distance, and controlling the OLED display. It also supports libraries such as ESP8266WiFi for connectivity and I2C for communication. The built-in compiler and uploader simplify debugging, testing, and deployment of real-time fault detection code.
-
-\subsection{Proteus}
-Proteus is a professional simulation software used for virtual prototyping of electronic circuits before hardware implementation. It combines schematic capture, SPICE-based simulation, and microcontroller co-simulation to model system behavior accurately. In this project, Proteus is used to simulate the TDR cable fault detection circuit including the NE555 timer, LM358 amplifier, and NodeMCU. It helps verify pulse generation, signal reflection behavior, and fault detection logic without physical components. Waveform analysis tools assist in detecting noise, timing issues, and design errors early. This reduces hardware risk, lowers prototyping costs, and improves system reliability for underground cable monitoring applications.
-
-% ================== CHAPTER 4 ==================
-\clearpage
-\chapter{METHODOLOGY}
-
-\section{Block Diagram}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{block_diagram.png}
-    \caption{Block Diagram of the Proposed TDR System}
-    \label{fig:block_diagram}
-\end{figure}
-
-\section{System Development}
-The pulse generation subsystem forms the core of the proposed Time Domain Reflectometry (TDR) system. An NE555 timer IC is configured in \textbf{monostable mode} to generate short-duration electrical pulses in the microsecond range, which are practical and stable for laboratory-scale TDR applications.  
-
-The pulse width is controlled using a resistor–capacitor network consisting of a 470~$\Omega$ resistor (R1) and a 100~pF capacitor (C1), producing a narrow and repeatable test pulse. This pulse serves as the excitation signal that is injected into the RG-58 coaxial cable under test through a properly terminated BNC connector.  
-
-To improve signal quality, the generated pulse is passed through a 74HC14 Schmitt trigger, which reshapes the waveform by removing noise and slow signal transitions. This ensures sharp rising and falling edges before the pulse enters the cable, thereby enhancing reflection clarity and measurement accuracy.  
-
-When the injected pulse encounters an impedance discontinuity caused by a fault, a portion of the signal is reflected back toward the source. The fault detection mechanism identifies two primary fault conditions:
-\begin{itemize}[leftmargin=1.5em]
-    \item \textbf{Open-circuit faults}: High impedance faults generating positive reflections.
-    \item \textbf{Short-circuit faults}: Low impedance faults generating negative reflections.
-\end{itemize}
-
-The reflected signals are typically weak and susceptible to noise, requiring proper signal conditioning before analysis. The signal processing unit employs an LM358 operational amplifier configured with a voltage gain of approximately 11, achieved using a 1~k$\Omega$ resistor (R2) and a 10~k$\Omega$ resistor (R3). This stage amplifies the reflected pulse while suppressing noise and minimizing the influence of the initial transmitted pulse.  
-
-The conditioned signal is then observed using standard measurement instruments such as an oscilloscope, allowing accurate determination of the time delay between the transmitted and reflected pulses.  
-
-\section{Fault Distance Calculation}
-The fault distance is calculated using the standard TDR equation:
-\begin{equation}
-\text{Distance} = \frac{\text{Time Delay} \times \text{Propagation Velocity}}{2}
-\end{equation}
-
-where the propagation velocity of the RG-58 coaxial cable is approximately $2 \times 10^8$~m/s. This method enables reliable fault localization with an accuracy suitable for short- to medium-length cable testing.  
-
-The overall system provides a simple, cost-effective, and reliable approach for cable fault detection without the need for wireless communication or IoT-based processing.
-
-\clearpage
-\section{Flowchart}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{flowchart.png}
-    \caption{Flowchart of the TDR Measurement Process}
-    \label{fig:flowchart}
-\end{figure}
-
-% ================== CHAPTER 5 ==================
-\clearpage
-\chapter{EPILOGUE}
-
-\section{Work Completed}
-\begin{itemize}[leftmargin=1.5em]
-\item A detailed study of Time Domain Reflectometry (TDR) principles and cable fault characteristics was carried out to understand system requirements and operating concepts.
-\item The required electronic components, including the NE555 timer IC, LM358 operational amplifier, fast-switching diode (1N4148), passive components, and connecting interfaces, were identified and collected based on system design requirements.
-\item A pulse generation circuit using the NE555 timer IC configured in monostable mode was designed to produce short-duration pulses suitable for TDR operation.
-\item Signal conditioning and reflection detection circuitry using the LM358 operational amplifier was designed to amplify and observe reflected pulses corresponding to impedance discontinuities in the cable.
-\item The TDR system is currently in the initial design and modeling phase using Proteus Design Suite, focusing on schematic development and configuration of core components for pulse generation and signal observation.
-\end{itemize}
-
-\section{Project Plan}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{gantt.png}
-\caption{Gantt Chart for Project Plan}
-\label{fig:gantt}
-\end{figure}
-
-\section{Cost Estimation}
-\begin{table}[H]
-\centering
-\caption{Cost Estimation Table}
-\label{tab:cost}
-\begin{tabular}{|c|l|c|c|}
-\hline
-Serial No. & Item & Quantity & Price (NPR) \\ \hline
-1 & NodeMCU & 1 & 800 \\ \hline
-2 & 555 timer & 1 & 240 \\ \hline
-3 & I2c display & 1 & 700 \\ \hline
-4 & 74Hc14 (schmitt trigger) & 1 & 60 \\ \hline
-5 & Op amp (lm358) & 1 & 130 \\ \hline
-6 & BNC Connector & 4 & 50 \\ \hline
-7 & Coaxial Cable & 1 & 700 \\ \hline
-8 & others & - & 1500 \\ \hline
-\multicolumn{3}{|r|}{Total} & 4180 \\ \hline
-\end{tabular}
-\end{table}
-
-\clearpage
-\section{Applications}
-\begin{itemize}[leftmargin=1.5em]
-\item Real-time Fault Monitoring: Continuously monitors cables.
-\item Accurate Fault Localization: Uses TDR to pinpoint the exact location of faults like short circuits or open circuits.
-\item Reduced Downtime: Enables quicker fault detection and repair, minimizing power outage durations.
-\end{itemize}
-
-% ================== REFERENCES ==================
-\clearpage
-\chapter*{REFERENCES}
-\addcontentsline{toc}{chapter}{References}
+\subsection{3.1 Operating Sequence}\label{operating-sequence}
 
 \begin{enumerate}
-    \item B. Gustavsen et al., "High-frequency modeling of underground power cables and the use of TDR for fault location," \textit{IEEE Transactions on Power Delivery}, vol. 25, no. 3, pp. 1153--1161, Jul. 2010.
-    
-    \item R. Patel and M. Shah, "IoT-Based Underground Cable Fault Detection Using NodeMCU," \textit{International Journal of Research in Engineering, Science and Management (IJRESM)}, vol. 4, no. 6, pp. 45--48, Jun. 2021.
-    
-    \item Sharma et al., "Advanced Underground Cable Fault Detection Using TDR and Machine Learning," \textit{IEEE Sensors Letters}, vol. 6, no. 5, pp. 1--4, May 2022.
-    
-    \item Ramharack and S. Bahadoorsingh, "Wavelet Transform Techniques for Step-Pulse TDR in Cable Fault Detection," \textit{Electric Power Systems Research}, vol. 215, 2023, Art. no. 108986.
-    
-    \item K. Giese, "Signal Attenuation and Dispersion in Underground TDR Systems," \textit{IEEE Transactions on Instrumentation and Measurement}, vol. 65, no. 12, pp. 2811--2818, Dec. 2016.
-    
-    \item M. G. Simões and F. A. Farret, \textit{Integration of Intelligent Systems in Power Electronics and Smart Grids}, New York, NY, USA: Springer, 2004.
+\def\labelenumi{\arabic{enumi}.}
+\item
+  The regulated DC supply energizes the 74HC14 signal-generation
+  circuit.
+\item
+  The RC network around the Schmitt-trigger inverter produces a
+  repetitive square-like waveform with fast transitions.
+\item
+  The buffered output stage couples the transition to the cable through
+  the BNC interface.
+\item
+  The signal travels along the 50 Ω coaxial cable toward the selected
+  termination condition.
+\item
+  An open circuit, short circuit or impedance-matched load produces a
+  corresponding reflection response.
+\item
+  The digital oscilloscope shows the incident and reflected transitions;
+  polarity is used to identify the termination and the time separation
+  is used for distance estimation.
 \end{enumerate}
 
-\clearpage
-\appendix
-\section{Oscilloscope Waveforms for TDR Measurement}
+\subsection{3.2 Measurement Principle}\label{measurement-principle}
 
-This appendix presents the oscilloscope waveforms observed during the Time Domain Reflectometry (TDR) experiment using an RG-6 coaxial cable. The incident input pulse and the corresponding reflected signal were used to calculate the cable distance.
+The oscilloscope is connected at the measurement end so that the
+launched transition and its returning reflection can be compared on the
+time axis. The interval between the corresponding incident and reflected
+transitions is measured as Δt. The measured value is then converted to a
+one-way distance using the propagation velocity of the cable.
 
-\begin{figure}[H]
-    \centering
+\section{4. Hardware Design and
+Construction}\label{hardware-design-and-construction}
 
-    \begin{subfigure}[b]{0.9\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{1.png.jpeg}
-        \caption{Input pulse waveform applied to the RG-6 coaxial cable}
-        \label{fig:input_waveform}
-    \end{subfigure}
+\subsection{4.1 74HC14 Schmitt-Trigger
+Inverter}\label{hc14-schmitt-trigger-inverter}
 
-    \vspace{0.4cm}
+The 74HC14 is a hex inverter IC containing six inverting gates with
+Schmitt-trigger inputs. The hysteresis of a Schmitt-trigger input helps
+convert a slowly changing RC voltage into a clean logic transition. In
+this project, one gate is configured with an RC network to form the
+oscillator, while the remaining five gates are used as parallel output
+drivers. The device characteristics and recommended operating conditions
+are described in the Texas Instruments datasheet {[}4{]}. The
+one-oscillator/five-driver topology follows the low-cost TDR
+pulse-generator approach associated with Alan Wolke (W2AEW), originally
+demonstrated with a 74AC14; the implementation in this report is redrawn
+for the 74HC14 recorded for this project.
 
-    \begin{subfigure}[b]{0.9\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{2.png}
-        \caption{Reflected waveform observed during TDR measurement}
-        \label{fig:reflected_waveform}
-    \end{subfigure}
+\subsection{4.2 RC Timing Network}\label{rc-timing-network}
 
-    \caption{Incident and reflected waveforms observed on the oscilloscope during the TDR experiment}
-    \label{fig:tdr_waveforms}
-\end{figure}
+The oscillator timing network uses a 6.8 kΩ resistor and a 47 nF
+capacitor. The capacitor voltage changes through the feedback path until
+it crosses the Schmitt-trigger threshold. The inverter changes state,
+causing the capacitor to charge or discharge in the opposite direction.
+This repeating process produces a periodic square-like output. The exact
+oscillation frequency depends on the actual switching thresholds, supply
+voltage and component tolerances. The complete oscillator and
+output-driver arrangement is shown in Figure 4.1.
 
-The time difference between the rising edge of the input pulse and the reflected signal corresponds to the round-trip propagation delay of the signal in the cable.
+\includegraphics[width=6.15in,height=3.69in]{media/media/image6.png}
+
+Figure 4.1. Redrawn schematic of the 74HC14-based TDR pulse generator
+used in this project.
+
+\begin{quote}
+Design attribution: The one-oscillator/five-driver topology is based on
+the 74AC14 TDR pulse-generator circuit presented by Alan Wolke (W2AEW).
+Dan Watson's written article, ``TDR Pulse Generator (SMT Version)'' (29
+June 2015), describes W2AEW's circuit and its use in a TDR arrangement.
+\href{https://syncchannel.blogspot.com/2015/06/tdr-pulse-generator.html}{\ul{Read
+the written circuit description.}}
+
+Device-family note: W2AEW's referenced design uses a 74AC14, whereas
+this project documentation identifies the fitted device as a 74HC14.
+Figure 4.1 is therefore a redrawn adaptation using the 74HC14 pinout;
+the 74HC14 datasheet governs the device limits and switching
+characteristics for this build.
+\end{quote}
+
+\subsection{4.3 Output Buffer and Pulse
+Interface}\label{output-buffer-and-pulse-interface}
+
+The output stage uses the five remaining 74HC14 gates as parallel
+drivers. Each gate output passes through an individual 220 Ω series
+resistor, and the resistor outputs join at the common pulse-output node.
+This arrangement provides output isolation between the logic-gate
+outputs while combining their drive at the BNC launch interface. The
+complete connection is shown in Figure 4.1.
+
+\subsection{4.4 Coaxial Cable and BNC
+Connections}\label{coaxial-cable-and-bnc-connections}
+
+A nominal 50 Ω coaxial cable with a physical test length of 40 m was
+used. BNC connectors provide the cable connection between the
+pulse-generator output and the test line. The cable impedance is
+important when interpreting the matched-load condition; the terminating
+resistor should be close to the cable characteristic impedance to
+minimize reflections.
+
+\subsection{4.5 Power Supply and
+Oscilloscope}\label{power-supply-and-oscilloscope}
+
+A regulated low-voltage DC supply powers the 74HC14 circuit. A 100 nF
+decoupling capacitor is included across the IC supply rails close to the
+device. A digital oscilloscope is used to observe the generated signal
+and the reflected waveform. The oscilloscope timebase is selected to
+show the launch transition and its delayed return on the screen.
+
+\subsection{4.6 Main Hardware and Design
+Values}\label{main-hardware-and-design-values}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Item}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Role / value used}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+74HC14 Schmitt-trigger IC & RC oscillator and buffered output gates \\
+Timing resistor & 6.8 kΩ \\
+Timing capacitor & 47 nF \\
+Output series resistors & 220 Ω each, as used in the circuit
+arrangement \\
+Supply decoupling & 100 nF capacitor across the IC supply \\
+DC supply & Regulated low-voltage supply; nominal 5 V shown in the
+circuit notes \\
+Cable interface & BNC connectors \\
+Transmission line & 50 Ω coaxial cable, physical length 40 m \\
+Measurement instrument & Digital oscilloscope \\
+\end{longtable}
+
+\section{5. Experimental Methodology}\label{experimental-methodology}
+
+\subsection{5.1 Test Arrangement}\label{test-arrangement}
+
+The pulse-generator circuit was assembled using the 74HC14 and the RC
+timing network. Its output was connected to the 50 Ω coaxial test cable
+through the BNC interface. The digital oscilloscope was used to observe
+the waveform at the measurement end. The cable length used for the
+distance comparison was 40 m.
+
+\subsection{5.2 Termination Tests}\label{termination-tests}
+
+Three termination conditions were used to compare the reflected waveform
+behaviour:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Test condition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Connection at cable end}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Expected TDR response}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Open circuit & Cable end left unconnected & Positive-going reflection \\
+Short circuit & Cable centre conductor connected to shield &
+Negative-going reflection \\
+Matched load & 50 Ω termination connected across the cable & Minimal
+reflection \\
+\end{longtable}
+
+\subsection{5.3 Test Procedure}\label{test-procedure}
+
+\begin{quote}
+\textbf{1.} Check the 74HC14 orientation, supply connections and RC
+timing components before energizing the circuit.
+
+\textbf{2.} Connect the regulated DC supply and confirm that the
+oscillator produces a repetitive square-like waveform.
+
+\textbf{3.} Connect the pulse output to the 50 Ω coaxial cable through
+the BNC interface.
+
+\textbf{4.} Connect the digital oscilloscope to the measurement point
+and adjust the vertical scale, timebase and trigger to show the incident
+transition and reflection.
+
+\textbf{5.} Observe and record the response with an open termination.
+
+\textbf{6.} Repeat the observation with a short-circuit termination.
+
+\textbf{7.} Connect a 50 Ω matched termination and observe the reduced
+reflected response.
+
+\textbf{8.} Measure the time separation between the incident and
+returned transition for the 40 m cable.
+
+\textbf{9.} Calculate the one-way distance using the cable propagation
+velocity and compare it with the physical cable length.
+\end{quote}
+
+\subsection{5.4 Measurement
+Interpretation}\label{measurement-interpretation}
+
+The reflection polarity is interpreted with respect to the incident
+transition. A positive reflected step indicates a higher impedance at
+the termination, while an inverted step indicates a lower impedance. A
+matched termination has a load impedance close to the cable
+characteristic impedance and therefore produces the smallest reflection
+among the three conditions. The time separation between the incident and
+reflected transitions represents the round-trip propagation time.
+
+\section{6. Results and Discussion}\label{results-and-discussion}
+
+\subsection{6.1 Oscilloscope
+Observations}\label{oscilloscope-observations}
+
+The oscilloscope records show a periodic square-like drive waveform and
+transient responses associated with the termination tests. The
+open-circuit capture shows a positive-going change in the waveform,
+while the short-circuit capture shows the opposite reflection behaviour.
+These observations agree with the signs of the reflection coefficient
+for open and short terminations. The matched 50 Ω condition is used as
+the low-reflection reference case.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Termination condition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Observed project result}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretation}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Open circuit & Positive-going reflected step in the stored capture. &
+Consistent with Γ approaching +1. \\
+Short circuit & Inverted reflected response in the stored capture. &
+Consistent with Γ approaching −1. \\
+Matched 50 Ω load & Minimal reflected response reported during the test.
+& Consistent with Γ approaching 0. \\
+\end{longtable}
+
+\subsection{6.2 Physical Cable Length and Measured
+Delay}\label{physical-cable-length-and-measured-delay}
+
+The physical length of the test cable was 40 m. The approximate
+round-trip interval observed on the oscilloscope was 400 ns. For a 50 Ω
+RG-58-type cable, a nominal velocity factor of 0.66 is used in the
+calculation. The resulting propagation velocity is approximately 1.98 ×
+10⁸ m/s.
+
+\textbf{vp = 0.66 × 3.0 × 10⁸ = 1.98 × 10⁸ m/s}
+
+\textbf{d = (1.98 × 10⁸ × 400 × 10⁻⁹) / 2 = 39.6 m}
+
+The calculated one-way distance is therefore approximately 39.6 m.
+Compared with the physical cable length of 40 m, the absolute difference
+is 0.4 m.
+
+\textbf{Percentage difference = (\textbar40.0 − 39.6\textbar{} / 40.0) ×
+100 = 1.0\%}
+
+\section{6. Results and Discussion
+(continued)}\label{results-and-discussion-continued}
+
+\subsection{6.3 Round-Trip Timing Check}\label{round-trip-timing-check}
+
+The round-trip time expected for a 40 m cable at the assumed propagation
+velocity is:
+
+\textbf{Δt = 2L / vp = (2 × 40) / (1.98 × 10⁸) ≈ 404 ns}
+
+The expected value of approximately 404 ns is close to the approximate
+400 ns interval read from the oscilloscope. The difference is about 4
+ns, which is consistent with the approximate nature of the reported time
+interval and the use of a nominal velocity factor. The comparison
+supports the distance estimate for the cable used in the experiment.
+
+\subsection{6.4 Summary of Quantitative
+Results}\label{summary-of-quantitative-results}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Parameter}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Value}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Basis}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Physical cable length & 40.0 m & Physical length provided for the test
+cable \\
+Cable characteristic impedance & 50 Ω & Nominal cable impedance \\
+Velocity factor & 0.66 & Nominal RG-58-type value used for calculation
+{[}5{]} \\
+Propagation velocity & 1.98 × 10⁸ m/s & vp = VF × c \\
+Approximate round-trip delay & 400 ns & Oscilloscope timing
+observation \\
+Calculated one-way distance & 39.6 m & d = vp × Δt / 2 \\
+Absolute difference & 0.4 m & \textbar40.0 − 39.6\textbar{} \\
+Percentage difference & 1.0\% & Difference relative to 40.0 m \\
+Expected round-trip time for 40 m & ≈404 ns & 2L / vp \\
+\end{longtable}
+
+\subsection{6.5 Discussion}\label{discussion}
+
+The open- and short-circuit captures demonstrate the polarity change
+expected when the load impedance changes from a very high value to a
+very low value relative to the cable impedance. The matched-load
+condition provides the reference case in which the reflected voltage is
+minimized. These waveform differences provide a practical way to
+distinguish common cable-end conditions using an oscilloscope.
+
+The distance calculation also agrees closely with the physical cable
+length. An approximately 400 ns round-trip interval corresponds to an
+estimated distance of 39.6 m when a velocity factor of 0.66 is used.
+This is within 0.4 m of the 40 m physical length. The comparison shows
+that the timing-based calculation is consistent with the observed test
+result for the cable and velocity factor used in this project.
+
+\section{7. Component List and Cost
+Estimate}\label{component-list-and-cost-estimate}
+
+The estimate below reflects the components used in the completed
+oscilloscope-based arrangement. Component costs are carried over from
+the project cost notes; the miscellaneous amount is retained as a
+combined estimate for passive components, wiring and other small
+materials.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Component}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quantity / description}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estimated cost (NPR)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 74HC14 Schmitt-trigger IC & 1 unit & 60 \\
+2 & BNC connectors & 4 × NPR 50 & 200 \\
+3 & 50 Ω coaxial cable & 40 m test length & 700 \\
+4 & Resistors, capacitors, wiring and miscellaneous materials & Lump-sum
+estimate & 2,500 \\
+& & TOTAL ESTIMATE & 3,460 \\
+\end{longtable}
+
+\subsection{7.1 Component Function
+Summary}\label{component-function-summary}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Component}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Function in the completed system}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+74HC14 Schmitt-trigger IC & Generates and buffers the test waveform. \\
+6.8 kΩ resistor and 47 nF capacitor & Form the RC timing network for the
+oscillator. \\
+220 Ω series resistors & Provide series isolation in the buffered output
+arrangement. \\
+100 nF decoupling capacitor & Provides local supply decoupling at the
+IC. \\
+BNC connectors & Provide repeatable coaxial connections. \\
+50 Ω coaxial cable & Transmission line used for the 40 m test. \\
+Digital oscilloscope & Shows incident and reflected waveforms and
+enables time-interval measurement. \\
+\end{longtable}
+
+\section{8. Conclusion}\label{conclusion}
+
+A cable fault detection system based on Time Domain Reflectometry was
+designed, constructed and tested using a 74HC14 Schmitt-trigger
+oscillator, an RC timing network, a buffered output stage, BNC
+connections, a 50 Ω coaxial cable and a digital oscilloscope. The
+circuit generated a repetitive test waveform that could be launched into
+the cable and observed at the measurement point.
+
+The experimental termination tests demonstrated the expected reflection
+behaviour. The open-circuit condition produced a positive reflected
+transition, the short-circuit condition produced an inverted response,
+and the matched 50 Ω termination produced minimal reflection. These
+observations are consistent with the reflection-coefficient model of a
+transmission line.
+
+The 40 m physical cable length was compared with the distance estimated
+from the approximate 400 ns round-trip delay. With a nominal velocity
+factor of 0.66, the calculated distance was 39.6 m. The difference was
+0.4 m, corresponding to approximately 1.0\% of the physical length. The
+close agreement between the calculated and physical cable lengths
+confirms the practical use of the TDR timing relationship for the test
+arrangement.
+
+\subsection{Project Outcome}\label{project-outcome}
+
+\begin{itemize}
+\item
+  A working 74HC14-based fast-transition signal-generation circuit was
+  assembled.
+\item
+  TDR reflection behaviour was observed for open, short and matched 50 Ω
+  termination conditions.
+\item
+  The oscilloscope timing measurement was used to estimate the one-way
+  cable distance.
+\item
+  The calculated distance of approximately 39.6 m agreed closely with
+  the 40 m physical cable length.
+\end{itemize}
+
+\section{References}\label{references}
+
+{[}1{]} Y.-J. Shin, E. J. Powers, T.-S. Choe, C.-Y. Hong, E.-S. Song,
+J.-G. Yook, and J. B. Park, ``Application of Time-Frequency Domain
+Reflectometry for Detection and Localization of a Fault on a Coaxial
+Cable,'' IEEE Transactions on Instrumentation and Measurement, vol. 54,
+no. 6, pp. 2493--2500, Dec. 2005. doi: 10.1109/TIM.2005.858115.
+
+{[}2{]} Q. Shi and O. Kanoun, ``A New Algorithm for Wire Fault Location
+Using Time-Domain Reflectometry,'' IEEE Sensors Journal, vol. 14, no. 4,
+pp. 1171--1178, Apr. 2014. doi: 10.1109/JSEN.2013.2294193.
+
+{[}3{]} M. Scarpetta, M. Spadavecchia, F. Adamo, M. A. Ragolia, and N.
+Giaquinto, ``Detection and Characterization of Multiple Discontinuities
+in Cables with Time-Domain Reflectometry and Convolutional Neural
+Networks,'' Sensors, vol. 21, no. 23, article 8032, 2021. doi:
+10.3390/s21238032.
+
+{[}4{]} Texas Instruments, ``SNx4HC14 Hex Inverters with Schmitt-Trigger
+Inputs,'' Datasheet SCLS085L, Rev. L, Feb. 2025. Available:
+https://www.ti.com/lit/ds/symlink/sn74hc14.pdf.
+
+{[}5{]} VIMCOM AG, ``RG 58 C/U -- General Technical Data,'' 50 Ω coaxial
+cable datasheet, Jan. 2019. Available:
+https://www.vimcom.ch/tl\_files/bilder/antenna\_solutions/antennen/datenblaetter/rg\_58.pdf.
+
+\section{Appendix A - Oscilloscope
+Captures}\label{appendix-a---oscilloscope-captures}
+
+The following photographs are included as experimental records from the
+completed TDR tests. The photographs are kept as supplied; captions
+describe the test condition associated with each capture.
+
+\subsection{A.1 Periodic Drive Signal and Transient
+Response}\label{a.1-periodic-drive-signal-and-transient-response}
+
+\includegraphics[width=6.2in,height=2.85975in]{media/media/image2.jpeg}
+
+\emph{Figure A.1. Oscilloscope capture showing the periodic square-like
+drive waveform and the corresponding transient response.}
+
+\subsection{A.2 Open-Circuit
+Termination}\label{a.2-open-circuit-termination}
+
+\includegraphics[width=5.4in,height=4.05in]{media/media/image3.jpeg}
+
+\emph{Figure A.2. Oscilloscope capture recorded with the cable end open;
+the reflected transition is positive-going.}
+
+\section{Appendix A - Oscilloscope Captures
+(continued)}\label{appendix-a---oscilloscope-captures-continued}
+
+\subsection{A.3 Short-Circuit
+Termination}\label{a.3-short-circuit-termination}
+
+\includegraphics[width=6.2in,height=2.85975in]{media/media/image4.jpeg}
+
+\emph{Figure A.3. Oscilloscope capture recorded with the cable end
+short-circuited; the reflected response is inverted relative to the
+open-circuit case.}
+
+\subsection{A.4 Experimental Result
+Summary}\label{a.4-experimental-result-summary}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Capture}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Test condition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Recorded interpretation}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Figure A.1 & Periodic drive / transient response & Shows the repeated
+waveform used during the TDR test. \\
+Figure A.2 & Open circuit & Positive reflected transition. \\
+Figure A.3 & Short circuit & Inverted reflected response. \\
+\end{longtable}
+
+\section{Appendix B - Calculation
+Sheet}\label{appendix-b---calculation-sheet}
+
+\subsection{B.1 Recorded Parameters}\label{b.1-recorded-parameters}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Parameter}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Symbol}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Value used}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Physical test cable length & L & 40 m \\
+Nominal characteristic impedance & Z₀ & 50 Ω \\
+Velocity factor & VF & 0.66 \\
+Speed of light & c & 3.0 × 10⁸ m/s \\
+Approximate round-trip delay & Δt & 400 ns \\
+Propagation velocity & vp & 1.98 × 10⁸ m/s \\
+\end{longtable}
+
+\subsection{B.2 Distance Calculation}\label{b.2-distance-calculation}
+
+\textbf{vp = VF × c = 0.66 × 3.0 × 10⁸ = 1.98 × 10⁸ m/s}
+
+\textbf{d = (vp × Δt) / 2}
+
+\textbf{d = (1.98 × 10⁸ × 400 × 10⁻⁹) / 2 = 39.6 m}
+
+\subsection{B.3 Comparison with Physical Cable
+Length}\label{b.3-comparison-with-physical-cable-length}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comparison item}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Result}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Physical cable length & 40.0 m \\
+TDR calculated distance & 39.6 m \\
+Absolute difference & 0.4 m \\
+Percentage difference & 1.0\% \\
+Expected round-trip time for 40 m & Approximately 404 ns \\
+Approximate observed round-trip time & 400 ns \\
+\end{longtable}
+
+\subsection{B.4 Interpretation}\label{b.4-interpretation}
+
+The approximate 400 ns oscilloscope interval produces a calculated
+distance of 39.6 m. This is close to the known physical cable length of
+40 m. The expected round-trip time for a 40 m cable at the assumed
+propagation velocity is about 404 ns, which is also close to the
+approximate oscilloscope reading. The calculation therefore agrees with
+the physical measurement for the test cable.
+
+\subsection{B.5 Key Equations}\label{b.5-key-equations}
+
+\textbf{Γ = (ZL − Z₀) / (ZL + Z₀)}
+
+\textbf{vp = VF × c}
+
+\textbf{d = vp × Δt / 2}
 
 \end{document}
-
