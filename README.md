@@ -149,19 +149,6 @@ The calculated distance is **39.6 m**. Compared with the 40.0 m physical cable l
 
 The completed prototype has **three distinct paths**: the low-voltage power path, the signal/reflection path, and the oscilloscope measurement path. The oscilloscope observes the waveform at the launch/measurement end; it is **not connected in series** between the pulse generator and the cable. The incident and reflected transitions travel along the same coaxial cable in opposite directions.
 
-```mermaid
-flowchart LR
-    PSU["Regulated low-voltage DC supply"] -->|Powers circuit| GEN["74HC14 RC oscillator (6.8 kΩ, 47 nF)"]
-    GEN --> BUF["Buffered output stage (220 Ω series resistors)"]
-    BUF --> NODE["BNC launch / measurement point"]
-    NODE -->|Incident transition| CABLE["50 Ω coaxial cable under test (40 m)"]
-    CABLE --> TERM["Far-end condition: open / short / matched 50 Ω"]
-    TERM -->|Reflected transition| CABLE
-    CABLE -->|Returns through same cable| NODE
-    NODE -.->|Parallel waveform observation| SCOPE["Digital oscilloscope"]
-    SCOPE --> READ["Operator reads reflection polarity and Δt"]
-    READ --> RESULT["Manual interpretation and distance calculation"]
-```
 
 **How to read the diagram:**
 
@@ -217,14 +204,7 @@ The system does not contain an embedded receiver, automatic fault-classification
 
 The recorded oscilloscope evidence includes the periodic drive waveform and the open- and short-circuit responses. The distance calculation for the 40 m cable produced an estimate of 39.6 m using the approximate 400 ns round-trip interval and a nominal velocity factor of 0.66.
 
-## Repository contents
 
-```text
-.
-├── README.md
-└── docs/
-    └── SRS.md
-```
 
 Add the final project report, circuit diagram, and original oscilloscope captures to the repository as supporting evidence when available. Keep image filenames and links in this README synchronized with the files actually committed to the repository.
 
