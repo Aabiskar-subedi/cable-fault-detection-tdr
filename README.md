@@ -111,14 +111,14 @@ The reflected waveform provides two important types of information:
 The voltage reflection coefficient at the load is expressed as:
 
 \[
-\Gamma_L = \frac{Z_L-Z_0}{Z_L+Z_0}
+\r_L = \frac{Z_L-Z_0}{Z_L+Z_0}
 \]
 
 Where:
 
 - \(Z_L\) = load or termination impedance.
 - \(Z_0\) = characteristic impedance of the cable.
-- \(\Gamma_L\) = load voltage reflection coefficient.
+- \(\r_L\) = load voltage reflection coefficient.
 
 The reflected voltage-wave amplitude is related to the incident voltage-wave amplitude by:
 
@@ -175,7 +175,7 @@ The process occurs as follows:
 The source-end reflection coefficient is:
 
 \[
-\Gamma_S=\frac{Z_S-Z_0}{Z_S+Z_0}
+\r_S=\frac{Z_S-Z_0}{Z_S+Z_0}
 \]
 
 Where:
@@ -218,37 +218,6 @@ The recorded approximately 400 ns timing result for the 40 m cable is consistent
 When a voltage transition travels along a cable, encounters an impedance discontinuity and returns to the measurement point, the total propagation time represents a **round-trip delay**.
 
 For a reflecting point located at a one-way distance \(d\), the relationship is:
-
-\[
-\Delta t=\frac{2d}{v_p}
-\]
-
-Rearranging for distance:
-
-\[
-\boxed{d=\frac{v_p\Delta t}{2}}
-\]
-
-The propagation velocity is determined using the cable's velocity factor:
-
-\[
-\boxed{v_p=VF\times c}
-\]
-
-Where:
-
-- \(d\) = one-way distance to the reflecting point (m).
-- \(\Delta t\) = measured round-trip delay (s).
-- \(v_p\) = propagation velocity in the cable (m/s).
-- \(VF\) = cable velocity factor.
-- \(c\) = speed of light in free space, approximately \(3.0\times10^8\text{ m/s}\).
-
-Combining the equations:
-
-\[
-\boxed{d=\frac{VF\times c\times\Delta t}{2}}
-\]
-
 **Example calculation**
 
 For a 40 m cable with a velocity factor of 0.66:
