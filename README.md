@@ -70,29 +70,220 @@ The 39.6 m result is calculated from the approximate oscilloscope timing observa
 
 ## How the system works
 
-### 1. Reflection principle
+## TDR Working Principle
 
-When a travelling signal reaches a load that does not match the cable's characteristic impedance, part of the signal is reflected. The reflection coefficient describes the size and polarity of that reflection.
+### 5.1 Transmission-Line Fundamentals
 
-**Voltage reflection coefficient**
+A coaxial cable is a transmission line designed to carry electrical signals in the form of electromagnetic waves. When a sufficiently fast voltage transition is applied at one end, the signal propagates along the cable rather than appearing instantaneously at the far end. Its propagation velocity depends primarily on the dielectric material surrounding the cable conductors.
+
+A transmission line is characterized by its **characteristic impedance**, denoted by \(Z_0\). This parameter describes the voltage-to-current ratio of a travelling wave and is determined by the cable's distributed electrical properties.
+
+The cable used in this project has a nominal characteristic impedance of **50 Ω**.
+
+When a travelling wave encounters a load or an impedance discontinuity, a portion of the wave may be reflected back towards the source. Time Domain Reflectometry (TDR) uses these reflections to investigate impedance changes and estimate the distance to a reflecting point.
+
+### 5.2 Characteristic Impedance
+
+Characteristic impedance is the ratio of voltage to current for a travelling wave propagating along a transmission line. It is not equivalent to the DC resistance measured between the cable conductors.
+
+For this project:
+
+- Nominal cable characteristic impedance: \(Z_0 = 50\,\Omega\).
+- Far-end termination conditions: open circuit, short circuit and nominal 50 Ω load.
+
+When the load impedance matches the cable's characteristic impedance, the incident wave is ideally absorbed at the termination, minimizing voltage reflections.
+
+### 5.3 Incident and Reflected Waves
+
+The **incident wave** is the initial electrical transition launched by the pulse generator into the coaxial cable. It propagates from the launch point towards the far end at the cable's propagation velocity.
+
+When the incident wave encounters an impedance discontinuity, a **reflected wave** is generated. This wave travels back towards the launch point through the same coaxial cable.
+
+The oscilloscope is connected at the launch/measurement point and observes the voltage waveform produced by the incident and returning waves. It is connected as a measurement branch, not in series between the pulse generator and the cable.
+
+The reflected waveform provides two important types of information:
+
+- **Reflection polarity and amplitude:** Indicate the nature and magnitude of the impedance mismatch.
+- **Reflection arrival time:** Indicates the propagation distance to the reflecting point.
+
+### 5.4 Reflection Coefficient
+
+The voltage reflection coefficient at the load is expressed as:
+
+\[
+\Gamma_L = \frac{Z_L-Z_0}{Z_L+Z_0}
+\]
+
+Where:
+
+- \(Z_L\) = load or termination impedance.
+- \(Z_0\) = characteristic impedance of the cable.
+- \(\Gamma_L\) = load voltage reflection coefficient.
+
+The reflected voltage-wave amplitude is related to the incident voltage-wave amplitude by:
+
+\[
+V_{\text{reflected}}=\Gamma_L V_{\text{incident}}
+\]
+
+For ideal termination conditions, the reflection coefficient produces the following behaviour:
+
+| Termination | Load impedance | Reflection coefficient | Reflected-wave behaviour |
+|---|---:|---:|---|
+| Open circuit | \(\infty\) | +1 | Same polarity |
+| Matched load | \(Z_0\) | 0 | No ideal reflection |
+| Short circuit | 0 Ω | −1 | Opposite polarity |
+
+A positive reflection coefficient indicates a load impedance greater than the cable's characteristic impedance, while a negative coefficient indicates a lower impedance.
+
+In practical measurements, cable attenuation, imperfect terminations, connectors and instrument loading can affect the observed reflection amplitude.
+
+### 5.5 Open, Short and Matched Terminations
+
+**Open-Circuit Termination**
+
+At an ideal open circuit, the load impedance approaches infinity. Consequently, the reflection coefficient approaches +1, producing a reflected voltage wave with the same polarity as the incident wave.
+
+When the reflected transition returns to the measurement point, it produces a positive-going change in the observed waveform.
+
+**Short-Circuit Termination**
+
+At an ideal short circuit, the load impedance approaches zero. The reflection coefficient becomes −1, producing a reflected voltage wave with opposite polarity to the incident wave.
+
+The returning transition therefore appears inverted relative to the open-circuit response.
+
+**Matched-Load Termination**
+
+When the load impedance equals the cable's characteristic impedance, the reflection coefficient becomes zero. Ideally, the incident wave is absorbed by the termination, preventing a reflected voltage wave from returning.
+
+This condition minimizes reflections and provides a reference for evaluating the other termination conditions.
+
+### 5.6 Multiple Reflections and Staircase Formation
+
+A TDR waveform can contain multiple voltage transitions. Understanding a staircase-like waveform requires considering the impedance conditions at both the load end and the source/measurement end of the cable.
+
+The process occurs as follows:
+
+1. The pulse generator launches an incident voltage transition into the coaxial cable.
+2. The incident wave propagates towards the far-end termination.
+3. If the far-end impedance differs from the cable's characteristic impedance, a reflected wave is generated.
+4. The reflected wave travels back towards the source/measurement point.
+5. If the source impedance is also mismatched, part of the returning wave may be reflected back into the cable.
+6. The reflected wave travels towards the far end, where further reflections may occur.
+7. These repeated journeys produce successive voltage changes at the measurement point. Depending on the reflection coefficients and measurement configuration, the resulting waveform can appear as a staircase.
+
+The source-end reflection coefficient is:
+
+\[
+\Gamma_S=\frac{Z_S-Z_0}{Z_S+Z_0}
+\]
+
+Where:
+
+- \(Z_S\) = effective source impedance.
+- \(Z_0\) = cable characteristic impedance.
+- \(\Gamma_S\) = source-end voltage reflection coefficient.
+
+When the source impedance matches the cable impedance, \(\Gamma_S=0\), and returning waves are ideally absorbed at the source. This reduces subsequent reflections.
+
+When the source is mismatched, additional reflections can occur. Their amplitudes depend on both source and load reflection coefficients, as well as cable attenuation.
+
+**Waveform interpretation:**
+
+- The first returned transition represents the reflection from the impedance discontinuity.
+- Subsequent transitions may result from repeated reflections between the source and far end.
+- The voltage levels and polarities of successive steps depend on the reflection coefficients at both ends.
+
+The simplified illustration below shows the initial launch and a returning transition:
 
 ```text
-Γ = (Zₗ - Z₀) / (Zₗ + Z₀)
+Measured
+voltage
+  ^
+  |                         __________
+  |             ___________|
+  |____________|
+  +------------------------------------> Time
+              t₀          t₀ + Δt
+
+              |<--- Round-trip delay --->|
 ```
 
-where:
+The supplied open-circuit oscilloscope capture shows a positive-going returned response, while the short-circuit capture shows an inverted response. These observations agree with the expected reflection polarities.
 
-- `Zₗ` is the load or termination impedance.
-- `Z₀` is the characteristic impedance of the cable.
-- `Γ` is the voltage reflection coefficient.
+The recorded approximately 400 ns timing result for the 40 m cable is consistent with the expected round-trip propagation delay. It is based on the project's recorded measurement calculation, not a cursor measurement extracted from the photographs.
 
-The ideal reflection behaviour for the three test conditions is:
+### 5.7 Round-Trip Delay and Distance Estimation
 
-| Termination | Ideal reflection coefficient | Expected reflected response |
-|---|---:|---|
-| Open circuit | +1 | Positive-going reflection |
-| Matched 50 Ω load | 0 | Reflection minimized |
-| Short circuit | −1 | Negative-going / inverted reflection |
+When a voltage transition travels along a cable, encounters an impedance discontinuity and returns to the measurement point, the total propagation time represents a **round-trip delay**.
+
+For a reflecting point located at a one-way distance \(d\), the relationship is:
+
+\[
+\Delta t=\frac{2d}{v_p}
+\]
+
+Rearranging for distance:
+
+\[
+\boxed{d=\frac{v_p\Delta t}{2}}
+\]
+
+The propagation velocity is determined using the cable's velocity factor:
+
+\[
+\boxed{v_p=VF\times c}
+\]
+
+Where:
+
+- \(d\) = one-way distance to the reflecting point (m).
+- \(\Delta t\) = measured round-trip delay (s).
+- \(v_p\) = propagation velocity in the cable (m/s).
+- \(VF\) = cable velocity factor.
+- \(c\) = speed of light in free space, approximately \(3.0\times10^8\text{ m/s}\).
+
+Combining the equations:
+
+\[
+\boxed{d=\frac{VF\times c\times\Delta t}{2}}
+\]
+
+**Example calculation**
+
+For a 40 m cable with a velocity factor of 0.66:
+
+\[
+v_p=0.66\times3.0\times10^8
+\]
+
+\[
+v_p=1.98\times10^8\text{ m/s}
+\]
+
+The theoretical round-trip delay is:
+
+\[
+\Delta t=\frac{2\times40}{1.98\times10^8}
+\]
+
+\[
+\boxed{\Delta t\approx404\text{ ns}}
+\]
+
+This agrees approximately with the project's recorded 400 ns result.
+
+**Interpreting repeated reflections:**
+
+For a cable of total length \(L\), successive equivalent returns at the same measurement end, caused by repeated travel between both cable ends, are separated by:
+
+\[
+\boxed{T_{\text{round trip}}=\frac{2L}{v_p}}
+\]
+
+For an intermediate fault, the initial launch-to-return delay is used to calculate the one-way distance to that fault.
+
+It is therefore important to distinguish the first reflection delay from the spacing between subsequent staircase steps. The correct time interval must be identified from the waveform before calculating distance.
 
 ### 2. Distance calculation
 
@@ -147,7 +338,22 @@ The calculated distance is **39.6 m**. Compared with the 40.0 m physical cable l
 
 ## System architecture
 
-The completed prototype has **three distinct paths**: the low-voltage power path, the signal/reflection path, and the oscilloscope measurement path. The oscilloscope observes the waveform at the launch/measurement end; it is **not connected in series** between the pulse generator and the cable. The incident and reflected transitions travel along the same coaxial cable in opposite directions.
+## System Architecture
+
+The system consists of three main paths: the power path,
+the signal and reflection path, and the measurement path.
+
+```mermaid
+flowchart LR
+    P["Regulated Supply"] --> G["74HC14 Generator"]
+    G --> N["Launch Point"]
+    N <-->|Incident and Reflected Waves| C["50 Ω Cable"]
+    C --> T{"Termination"}
+    T --> O["Open"]
+    T --> S["Short"]
+    T --> M["50 Ω Load"]
+    N -.-> D["Oscilloscope"]
+```
 
 
 **How to read the diagram:**
