@@ -223,17 +223,17 @@ For a reflecting point located at a one-way distance \(d\), the relationship is:
 For a 40 m cable with a velocity factor of 0.66:
 
 \[
-v_p=0.66\times3.0\times10^8
+v_p=0.66*3.0\times10^8
 \]
 
 \[
-v_p=1.98\times10^8\text{ m/s}
+v_p=1.98*10^8\text{ m/s}
 \]
 
 The theoretical round-trip delay is:
 
 \[
-\Delta t=\frac{2\times40}{1.98\times10^8}
+\Delta t=\frac{2*40}{1.98*10^8}
 \]
 
 \[
